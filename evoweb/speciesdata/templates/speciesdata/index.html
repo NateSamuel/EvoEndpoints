@@ -1,0 +1,152 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Endpoints</title>
+</head>
+<body>
+    <h1>Evoweb - Species Data</h1>
+
+    <h2>API Endpoints</h2>
+
+    <form id="specCreate" 
+          action="{% url 'create-species' %}" 
+          method="POST">
+        {% csrf_token %}
+        <input type="hidden" 
+               name="genus_and_specie" 
+               value="Australopithecus Anamensis">
+        <input type="hidden" 
+               name="arrival_time_period" 
+               value="4.0">
+        <input type="hidden" 
+               name="cranial_capacity" 
+               value="400.0">
+        <input type="hidden" 
+               name="height" 
+               value="180.0">
+        <input type="hidden" 
+               name="current_country" 
+               value="Kenya">
+        <input type="hidden" 
+               name="habitat" 
+               value="forest-gallery">
+        <input type="hidden" 
+               name="incisor_size" 
+               value="big">
+        <input type="hidden" 
+               name="canine_size" 
+               value="big">
+        <input type="hidden" 
+               name="diet" 
+               value="dry fruits">
+        <input type="hidden" 
+               name="skeleton" 
+               value="light">
+    </form>
+    <a href="#" 
+       onclick="document.getElementById('specCreate').submit(); return false;">
+        http://127.0.0.1:8000/api/species/create
+    </a>
+    <span>POST an entry into the Species Model</span>
+    <br>
+    <br>
+    <form id="techCreate" action="{% url 'create-technology' %}" method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="discovery_period" value="0.01">
+        <input type="hidden" name="tools" value="Cooking">
+    </form>
+    <a href="#" 
+       onclick="document.getElementById('techCreate').submit(); return false;">
+        http://127.0.0.1:8000/api/species/Technology
+    </a>
+    <span>POST an entry into the Technology Model</span>
+    <br>
+    <br>
+    <!-- Form for species by continent and time period -->
+    <form action="http://127.0.0.1:8000/api/species/continent/0/4/Africa/"
+          method="GET" 
+          style="display:inline;">
+        <button type="submit" 
+                style="background:none; 
+                       border:none; 
+                       color:blue; 
+                       text-decoration:underline; 
+                       cursor:pointer;">
+            http://127.0.0.1:8000/api/species/continent/0/4/Africa/
+        </button>
+    </form>
+    <span>GET a list of species for the specified continent (e.g., Africa) broken down by country within a certain period of time (e.g., between 0 and 4 million years ago) and the habitats the species populated.</span>
+    <br>
+    <br>
+    <!-- Form for species by technology -->
+    <form action="http://127.0.0.1:8000/api/technology/fishing/" 
+          method="GET" 
+          style="display:inline;">
+        <button type="submit" 
+                style="background:none;
+                       border:none; 
+                       color:blue; 
+                       text-decoration:underline; 
+                       cursor:pointer;">
+            http://127.0.0.1:8000/api/technology/fishing/
+        </button>
+    </form>
+    <span>GET a list of species that were located in the specific time period that the tool/technology was discovered (e.g., fishing).</span>
+    <br>
+    <br>
+    <!-- Form for species by epoch -->
+    <form action="http://127.0.0.1:8000/api/species/epoch/Piacenzian/" method="GET" style="display:inline;">
+        <button type="submit" 
+                style="background:none; 
+                       border:none; 
+                       color:blue; 
+                       text-decoration:underline; 
+                       cursor:pointer;">
+            http://127.0.0.1:8000/api/species/epoch/Piacenzian/
+        </button>
+    </form>
+    <span>GET a list of physical species characteristics and time period details by submitting a specific Epoch sub-division (e.g., Piacenzian).</span>
+    <br>
+    <br>
+    <!-- Form for species by name -->
+    <form action="http://127.0.0.1:8000/api/species/Australopithecus%20Anamensis/" 
+          method="GET" 
+          style="display:inline;">
+        <button type="submit" 
+                style="background:none; 
+                       border:none; 
+                       color:blue; 
+                       text-decoration:underline; 
+                       cursor:pointer;">
+            http://127.0.0.1:8000/api/species/Australopithecus%20Anamensis/
+        </button>
+    </form>
+    <span>GET a list of differing physical characteristics, diets, and habitats from a specific species (e.g., Australopithecus Anamensis).</span>
+    <br>
+    <br>
+    <span> Additional POST request:</span>
+
+    <form id="geoCreate" 
+          action="{% url 'create-geography' %}" 
+          method="POST">
+        {% csrf_token %}
+        <input type="hidden" 
+               name="country_name" 
+               value="France">
+        <input type="hidden" 
+               name="location" 
+               value="West Europe">
+        <input type="hidden" 
+               name="continent" 
+               value="Europe">
+    </form>
+    <a href="#" 
+       onclick="document.getElementById('geoCreate').submit(); return false;">
+       http://127.0.0.1:8000/api/species/Geography
+    </a>
+    <span>POST an entry into the Geography Model</span>
+</body>
+</html>

@@ -1,0 +1,11 @@
+epoch,epoch_subdivision,start_year_mya,end_year_mya,estimated_oi_average
+Holocene,Holocene,0.012,0,4
+Pleistocene,Stage 4,0.129,0.012,4
+Pleistocene,Chibanian,0.774,0.129,4
+Pleistocene,Calabrian,1.8,0.774,3.95
+Pleistocene,Gelasian,2.6,1.8,3.8
+Pliocene,Piacenzian,3.6,2.6,3.6
+Pliocene,Zanclean,5.3,3.6,3
+Miocene,Late Miocene Epoch,11.6,5.3,2.8
+Miocene,Mid Miocene Epoch,16,11.6,2
+Miocene,Early Miocene Epoch,23,16,2
